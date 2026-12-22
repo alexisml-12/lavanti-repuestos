@@ -2,7 +2,7 @@
 
 Catálogo de repuestos para lavandería industrial con gestión básica de stock y un chatbot.
 
-**Demo:** _(pendiente)_
+**Demo:** https://lavanti-repuestos.vercel.app/
 
 ## Funcionalidades
 
