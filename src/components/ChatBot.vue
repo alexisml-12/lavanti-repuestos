@@ -21,20 +21,20 @@ async function bajar() {
 async function enviar() {
   const texto = entrada.value.trim()
   if (!texto || enviando.value) return
-  mensajes.value.push({ rol: 'user', texto })
-  entrada.value = ''
+  mensajes.value.push({ rol: 'user', texto }) // 1. muestra la pregunta
+  entrada.value = ''                          // 2. limpia el campo
   error.value = ''
-  enviando.value = true
+  enviando.value = true                       // 3. muestra "Escribiendo…"
   bajar()
   try {
-    const res = await fetch('/api/chat', {
+    const res = await fetch('/api/chat', {    // 4. llama al servidor (api/chat.ts)
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ mensajes: mensajes.value.slice(-9) }),
     })
     const data: { texto?: string; error?: string } = await res.json()
     if (!res.ok || !data.texto) throw new Error(data.error ?? 'Error del asistente')
-    mensajes.value.push({ rol: 'model', texto: data.texto })
+    mensajes.value.push({ rol: 'model', texto: data.texto }) // 5. muestra la respuesta
   } catch (e) {
     // Se devuelve la pregunta al campo para poder reintentar
     mensajes.value.pop()
